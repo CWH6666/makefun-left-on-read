@@ -25,7 +25,7 @@ def main() -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
     print(ENTRY)
-    print(f"({len(ENTRY)} chars, limit {LIMIT}, seen by eight, answered by none)")
+    print(f"({len(ENTRY)} chars, limit {LIMIT}, eight people saw it, nobody typed)")
 
 
 if __name__ == "__main__":
