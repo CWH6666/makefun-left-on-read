@@ -1,31 +1,33 @@
-"""Title: What to Text Back
+"""What to Text Back
 
-Drafts considered (GPT multi-draft, critique, judge rounds directed by me):
-1. Your typing dots came back twice, and I was raised not to
-   interrupt. - charming, but the etiquette punchline is predictable.
-2. I cut my reply from three paragraphs to "no worries" and needed a
-   minute to mean it. - believable, setup gives the conflict away.
-3. Winner below: asking for help with a reply gets the exact same
-   treatment, and the platform's own receipt is the punchline.
+Drafts considered
+One blamed the delay on the etiquette of typing dots. Another whittled
+three paragraphs down to “no worries”. The group chat receipt won because
+even the people I asked for help left me on read.
 
-Revision note: first draft ended "and everyone left me on read";
-"Seen by 8" is colder, shorter, and funnier because it is evidence.
+Revision note
+I joined the setup and the receipt with “and got” so the punchline
+lands at the end of a single sentence. After the first run, I tightened
+the follow-up joke to a vote tally and put it beside the character count.
 """
 
 import os
 from pathlib import Path
 
-ENTRY = "I asked the group chat what to text back and got \u201cSeen by 8\u201d."
+ENTRY = "I asked the group chat what to text back and got “Seen by 8”."
 LIMIT = 200
 
 
 def main() -> None:
-    assert len(ENTRY) <= LIMIT, f"entry is {len(ENTRY)} chars, limit is {LIMIT}"
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
+    count = len(ENTRY)
+    assert count <= LIMIT, f"Entry exceeds the {LIMIT}-character limit"
+
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "entry.txt").write_text(ENTRY, encoding="utf-8")
+
     print(ENTRY)
-    print(f"({len(ENTRY)} chars, limit {LIMIT}, eight people saw it, nobody typed)")
+    print(f"{count}/{LIMIT} characters — What to text back? Eight votes for silence.")
 
 
 if __name__ == "__main__":
